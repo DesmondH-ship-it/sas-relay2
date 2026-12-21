@@ -24,11 +24,13 @@ function choiceIndex(fields, key) {
   const idx = (f.options || []).findIndex((o) => o.id === id);
   return idx >= 0 ? idx : null;
 }
+
 function checkedIndexes(fields, key) {
   const f = fields.find((x) => x.key === key);
   if (!f || !Array.isArray(f.value)) return [];
   return (f.options || []).map((o, i) => (f.value.includes(o.id) ? i : -1)).filter((i) => i >= 0);
 }
+
 function textValue(fields, key) {
   const f = fields.find((x) => x.key === key);
   return f && typeof f.value === 'string' ? f.value.trim() : '';
@@ -161,15 +163,15 @@ export async function handleTallyWebhook({ rawBody, signature, deps }) {
       emails: { items: [{ email: sub.email, primary: true }] },
       labelKeys: { items: labels },
     };
-   let contactId;
-const existing = await wix.findContactByEmail(sub.email);
-if (existing) {
-  contactId = existing.id || existing._id;
-  await wix.updateContact(contactId, info, existing.revision);
-} else {
-  const created = await wix.createContact(info);
-  contactId = created?.contact?.id || created?.contact?._id || created?.id || created?._id || deps.lastCreatedContactId;
-}
+    let contactId;
+    const existing = await wix.findContactByEmail(sub.email);
+    if (existing) {
+      contactId = existing.id || existing._id;
+      await wix.updateContact(contactId, info, existing.revision);
+    } else {
+      const created = await wix.createContact(info);
+      contactId = created?.contact?.id || created?.contact?._id || created?.id || created?._id || deps.lastCreatedContactId;
+    }
     const email = renderEmail({
       group: result.group,
       firstName: firstNameOf(sub.name),
