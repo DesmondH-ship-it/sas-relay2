@@ -70,7 +70,7 @@ const server = http.createServer(async (req, res) => {
         },
       });
     } catch (e) {
-      log('error', { reason: 'unexpected' });
+      log('error', { reason: 'unexpected', error: e.message });
       return send(500, { status: 500 });
     }
     saveSeen();
@@ -102,7 +102,7 @@ const server = http.createServer(async (req, res) => {
         },
       });
     } catch (e) {
-      log('error', { reason: 'unexpected' });
+      log('error', { reason: 'unexpected', error: e.message });
       return send(500, { status: 500 });
     }
     saveSeen();
